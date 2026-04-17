@@ -1,40 +1,66 @@
-const userCard = () => {
-  const user = {
-    name: "Stela",
-    email: "stela@gmail.com",
-    role: "Eleve",
-    status: "active",
-    avatar: "https://randomuser.me/api/portraits/men/75.jpg",
-  };
-  
+const userCard = ({ name, email, role, status, avatar, isAdmin }) => {
   return (
     <>
-      <div
-        style={{
-          border: "1px solid #ccc",
-          padding: "10px ",
-          maxWidth: "300px",
-          margin: "20pw auto",
-        }}
-      >
+      <div className="user-card">
         <img
-          src="{user.avatar} "
-          alt=" {`${user.name}'s avatar`} "
-          style={{ borderRadius: "50px", width: "100px", height: "100px" }}
+          src= {avatar} 
+          alt= {`${name}'s avatar `} 
+          className="avatar"
         />
-        <h2> {user.name} </h2>
-        <p>Email : {user.email} </p>
-        <p>role : {user.role} </p>
+        <h2>
+          
+          {name} {isAdmin ? " " : ""}
+        </h2>
+        <p className="role">{role}</p>
+        <small className="email">{email}</small>
         <span
-          className={user.status === "Active" ? "bg-green-500 " : "bg-red-500"}
-          style={{ color: "white", padding: "5px 10px ", borderRadius: "5px" }}
-        ></span>
-        {user.status}
-      </div>
-      <div>
-        <h1>Instructor Dashboard</h1>
+          className={`status ${status === "Active" ? "bg-green-500" : "bg-red-500"} `}
+        >
+           {status}
+        </span>
+       
       </div>
     </>
   );
 };
 export default userCard;
+// const userCard = () => {
+//   const user = {
+//     name: "Stela",
+//     email: "stela@gmail.com",
+//     role: "Eleve",
+//     status: "active",
+//     avatar: "https://randomuser.me/api/portraits/men/75.jpg",
+//   };
+
+//   return (
+//     <>
+//       <div
+//         style={{
+//           border: "1px solid #ccc",
+//           padding: "10px ",
+//           maxWidth: "300px",
+//           margin: "20px auto",
+//         }}
+//       >
+//         <img
+//           src="{user.avatar} "
+//           alt=" {`${user.name}'s avatar`} "
+//           style={{ borderRadius: "50px", width: "100px", height: "100px" }}
+//         />
+//         <h2> {user.name} </h2>
+//         <p>Email : {user.email} </p>
+//         <p>role : {user.role} </p>
+//         <span
+//           className={user.status === "Active" ? "bg-green-500 " : "bg-red-500"}
+//           style={{ color: "white", padding: "5px 10px ", borderRadius: "5px" }}
+//         ></span>
+//         {user.status}
+//       </div>
+//       <div>
+//         <h1>Instructor Dashboard</h1>
+//       </div>
+//     </>
+//   );
+// };
+// export default userCard;
